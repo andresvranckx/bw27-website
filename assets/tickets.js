@@ -5,7 +5,8 @@
   if (!helper) return;
   const {cents,euro} = window.BWPrijzen;
   const fields = [q('[data-count="dag"]'),q('[data-count="kinderen"]')];
-  const prices = [cents(window.BW?.prijzen?.dag) ?? 1000,cents(window.BW?.prijzen?.kinderen) ?? 300];
+  const prices = [cents(window.BW?.prijzen?.dag) ?? 500,cents(window.BW?.prijzen?.kinderen) ?? 300];
+  const fee = cents(window.BW?.transactieKost) ?? 40;
   const output = q('[data-ticket-med]');
   const copy = q('[data-copy-med]');
   const copyStatus = q('[data-copy-status]');
@@ -18,7 +19,7 @@
       message = '';
     } else {
       const n = values[0] + values[1];
-      q('[data-ticket-som]').textContent = euro(values[0]*prices[0] + values[1]*prices[1]);
+      q('[data-ticket-som]').textContent = euro(values[0]*prices[0] + values[1]*prices[1] + (n ? fee : 0));
       q('[data-ticket-aantal]').textContent = n + (n === 1 ? ' persoon' : ' personen');
       message = n ? 'bw 27_' + n + 'personen' : '';
     }
