@@ -1,0 +1,27 @@
+.sponsor-home{background:var(--surface);border-bottom:1px solid var(--line);border-top:5px solid var(--blue);padding-block:1.55rem}
+.sponsor-home .sectionhead{align-items:baseline;margin-bottom:.75rem}
+.sponsor-window{overflow:hidden;container-type:inline-size}
+.sponsor-track{display:flex;width:max-content;max-width:100%}
+.sponsor-group,.sponsor-grid{list-style:none;padding:0;margin:0}
+.sponsor-group{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.75rem;width:100%}
+.sponsor-group li{display:flex;min-width:0}
+.sponsor-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:.65rem .85rem;text-align:center;min-height:4rem;max-width:100%;overflow-wrap:anywhere}
+.sponsor-group .sponsor-badge{width:min(11rem,80vw);border:1px solid var(--line);background:var(--surface)}
+.sponsor-badge img{width:7.5rem;height:3.1rem;object-fit:contain;background:#fff;padding:.2rem}
+.sponsor-name{font-weight:700;color:var(--blue-text)}
+.sponsor-window[data-animate=true] .sponsor-track{max-width:none;animation:sponsor-scroll 27s linear infinite}
+.sponsor-window[data-animate=true] .sponsor-group{width:max-content;min-width:100cqw;flex:none;flex-wrap:nowrap;justify-content:space-around;gap:1rem;padding-inline:.5rem}
+.sponsor-window[data-paused=true] .sponsor-track,.sponsor-window:hover .sponsor-track{animation-play-state:paused}
+.sponsor-motion{margin-top:.65rem}
+.sponsor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.sponsor-card{border-top:4px solid var(--blue);display:flex;flex-direction:column;align-items:flex-start}
+.sponsor-card h3{margin-bottom:.55rem;width:100%}
+.sponsor-card .sponsor-badge{align-items:flex-start;padding:0;text-align:left;min-height:0}
+.sponsor-card a{margin-top:auto}
+.sponsor-contact{padding-top:0}
+@keyframes sponsor-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .sponsor-window[data-animate=true] .sponsor-track{width:100%;max-width:100%}
+  .sponsor-window[data-animate=true] .sponsor-group{width:100%;min-width:0;flex-wrap:wrap;justify-content:flex-start;padding-inline:0}
+  .sponsor-group[aria-hidden=true],.sponsor-motion{display:none!important}
+}
