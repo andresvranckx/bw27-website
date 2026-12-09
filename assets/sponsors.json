@@ -1,8 +1,10 @@
 [
   {
-    "naam": "Peterpannekoek"
+    "naam": "Pannenkoeken Peter",
+    "logo": "assets/sponsors/pannenkoeken-peter.webp"
   },
   {
-    "naam": "Brouwerij Ter Dolen"
+    "naam": "Brouwerij Ter Dolen",
+    "logo": "assets/sponsors/brouwerij-ter-dolen.webp"
   }
 ]
